@@ -4,13 +4,13 @@ PHP natively bundles [libxml][libxml], a very portable XML parser, upon which th
 
 ## Quick-hit feature list.
 
-1. Using [title][title], [querySelector][querySelector] and [textContent][textContent], change the page title to the contents of the first `H1` on the page.
+Using [title][title], [querySelector][querySelector] and [textContent][textContent], change the page title to the contents of the first `H1` on the page.
 
 ```php
 $document->title = $document->querySelector("h1")->textContent;
 ```
 
-2. Using [querySelectorAll][querySelectorAll] and [classList][classList], add the 'selected' class to the navigation link that matches the current request URI.
+Using [querySelectorAll][querySelectorAll] and [classList][classList], add the 'selected' class to the navigation link that matches the current request URI.
 
 ```php
 $document->querySelectorAll(
