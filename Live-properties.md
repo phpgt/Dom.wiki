@@ -1,4 +1,4 @@
-One of the underlying principals of the DOM is that properties of Nodes can be "live", meaning that their values change as the DOM changes. In PHP, this can only be implemented by using getters - otherwise known as [Magic Methods](http://php.net/manual/en/language.oop5.overloading.php#object.get).
+One of the underlying principals of the DOM is that properties of Nodes can be "live", meaning that their values change as the DOM changes. In PHP, this type of behaviour can be implemented by using getters - otherwise known as [Magic Methods](http://php.net/manual/en/language.oop5.overloading.php#object.get), but this project defines its own magic methods as described below.
 
 Any class within this project that implements a getter or setter should use the `LiveProperty` trait, rather than utilising the getter or setter magic method directly. This is due to the fact that things become unpredictable or confusing if an object uses a trait or extends a class that already has a `__get` method defined (see the [Traits conflict resolution][conflict-resolution] documentation for an example).
 
