@@ -4,7 +4,7 @@ Any class within this project that implements a getter or setter should use the 
 
 ## `prop_get_*` and `prop_set_*`
 
-As an example of how live properties are used, let's look at the `ParentNode` trait. On [line 25, we can see the getter for the `children` property, called `prop_get_children`][prop_get_children]. To show this live property in action, look at [the next method in the trait, `firstElementChild`][firstElementChild]. The `firstElementChild` method calls the trait's own live property directly as `$this->children`.
+As an example of how live properties are used, let's look at the `ParentNode` trait. On [line 25, we can see the getter for the `children` property, called `prop_get_children`][prop_get_children]. To show this live property in action, look at [the next method in the same trait, `firstElementChild`][firstElementChild]. The `firstElementChild` method calls the trait's own live property directly as `$this->children`.
 
 [prop_get_children]: https://github.com/phpgt/dom/blob/master/src/ParentNode.php#L25
 [firstElementChild]: https://github.com/phpgt/dom/blob/master/src/ParentNode.php#L29
