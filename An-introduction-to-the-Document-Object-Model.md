@@ -28,6 +28,6 @@ When working on non-trivial web projects, being able to manipulate the page as a
 [dom-4]: https://www.w3.org/TR/dom
 [title]: https://developer.mozilla.org/en-US/docs/Web/API/Document/title
 [querySelector]: https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector
-[textContent]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/title
+[textContent]: https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent
 [querySelectorAll]: https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll
 [classList]: https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
