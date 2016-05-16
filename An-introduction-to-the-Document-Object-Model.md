@@ -4,12 +4,19 @@ PHP natively bundles [libxml][libxml], a very portable XML parser, upon which th
 
 ## Quick-hit feature list.
 
+1. Using [title][title], [querySelector][querySelector] and [textContent][textContent], change the page title to the contents of the first `H1` on the page.
+
 ```php
-// Add 'selected' class to the anchor that matches the current request uri.
+$document->title = $document->querySelector("h1")->textContent;
+```
+
+2. Using [querySelectorAll][querySelectorAll] and [classList][classList], add the 'selected' class to the navigation link that matches the current request URI.
+
+```php
 $document->querySelectorAll(
     "body>nav li>a[href='$_SERVER[REQUEST_URI]']"
 )->classList->add("selected");
-```
+``` 
 
 ## Why perform DOM manipulation on the server?
 
@@ -19,3 +26,8 @@ When working on non-trivial web projects, being able to manipulate the page as a
 [libxml]: http://www.xmlsoft.org
 [dom-2]: http://www.w3.org/TR/DOM-Level-2-Core
 [dom-4]: https://www.w3.org/TR/dom
+[title]: https://developer.mozilla.org/en-US/docs/Web/API/Document/title
+[querySelector]: https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector
+[textContent]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/title
+[querySelectorAll]: https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll
+[classList]: https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
