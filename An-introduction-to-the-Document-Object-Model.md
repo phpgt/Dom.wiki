@@ -4,9 +4,12 @@ PHP natively bundles [libxml][libxml], a very portable XML parser, upon which th
 
 ## Quick-hit feature list.
 
-* `$document->querySelectorAll(
-      "body>nav li>a[href='$_SERVER[REQUEST_URI]']"
-    )->classList->add("selected");`
+```php
+// Add 'selected' class to the anchor that matches the current request uri.
+$document->querySelectorAll(
+    "body>nav li>a[href='$_SERVER[REQUEST_URI]']"
+)->classList->add("selected");
+```
 
 ## Why perform DOM manipulation on the server?
 
