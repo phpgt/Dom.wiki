@@ -23,6 +23,9 @@ Sections of the guide:
 + JavaScript in the browser
     + [[Rendering pages on the server]]
     + [[Refreshing the DOM with JavaScript]]
++ Behind the scenes
+    + [[Live properties]]
+    + [[Using traits]]
 
 Help & Support
 ==============
