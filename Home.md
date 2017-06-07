@@ -1,6 +1,6 @@
-The Document Object Model (DOM) is an object oriented interface for interacting with HTML webpages and other XML documents. Its use has been made extremely popular by its use in JavaScript within the browser.
+Document Object Model (DOM) is an object oriented interface for interacting with HTML webpages and other XML documents. Its use has been made extremely popular by its use in JavaScript within the browser.
 
-This project provides access to the DOM within your PHP scripts on the server, applying the standardised and widely understood DOM technologies to produce dynamic pages alongside or instead of a template engine.
+This project provides access to DOM within your PHP scripts on the server, applying the standardised and widely understood DOM technologies to produce dynamic pages alongside or instead of a template engine.
 
 Using this guide
 ================
@@ -10,11 +10,11 @@ Navigate to a particular section of this guide using the menu, or read through e
 Sections of the guide:
 
 + Introduction
-    + [[What is the DOM?]]
-    + [[Using the DOM in PHP]]
-    + [[Classes that make up the DOM]]
+    + [[What is DOM?]]
+    + [[Using DOM in PHP]]
+    + [[Classes that make up DOM]]
     + [[Simple example applications]]
-+ Working with the DOM
++ Working with DOM
     + [[Loading and rendering a page]]
     + [[Traversing the tree]]
     + [[DOM template elements]]
@@ -22,7 +22,7 @@ Sections of the guide:
     + [[Creating DOM elements]]
 + JavaScript in the browser
     + [[Rendering pages on the server]]
-    + [[Refreshing the DOM with JavaScript]]
+    + [[Refreshing DOM with JavaScript]]
 + Behind the scenes
     + [[Live properties]]
     + [[Using traits]]
@@ -41,6 +41,6 @@ Contributing
 
 If you are interested in contributing to this project, a concise overview of how to contribute to the project is available on the [[Contribution guide]] page.
 
-* **[[An introduction to the Document Object Model]]** - general overview of the DOM and outline of where this project fits.
+* **[[An introduction to the Document Object Model]]** - general overview of DOM and outline of where this project fits.
 * [[Using traits]] - how traits are utilised within the hierarchy.
 * [[Live properties]] - to provide classes with live properties, DOM classes should use `prop_*` methods instead of using `__get` and `__set`.
