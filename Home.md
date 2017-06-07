@@ -1,4 +1,4 @@
-Document Object Model (DOM) is an object oriented interface for interacting with HTML webpages and other XML documents. Its use has been made extremely popular by its use in JavaScript within the browser.
+The Document Object Model (DOM) is an object oriented interface for interacting with HTML webpages and other XML documents. Its use has been made extremely popular by its use in JavaScript within the browser.
 
 This project provides access to DOM within your PHP scripts on the server, applying the standardised and widely understood DOM technologies to produce dynamic pages alongside or instead of a template engine.
 
