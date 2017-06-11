@@ -29,6 +29,28 @@ All releases are available in [zip and tar format for downloading][releases]. Of
 // TODO: Document simple PSR-4 autoloader.
 ```
 
+# Loading and rendering a page
+
+A webpage's lifespan begins with an HTTP request from a browser and ends with a corresponding HTTP response back to the browser. For example, a request might be to get `/quote-of-the-day` and a corresponding response might be `<!doctype html><h1>Quote of the day</h1><p id="output">Don't waste your time, or time will waste you.</p>`. What occurs between the request and response can be as simple as transferring a static file directly to the browser, or any number of complex operations in producing dynamic content on-the-fly.
+
+The DOM is an indispensable tool when working with webpages, but requires hooking up to the request-reponse lifecycle with some code in order to make it useful.
+
+## Loading HTML into a new DOM
+
+// TODO: file_get_contents
+
+## Rendering DOM contents to the browser
+
+// TODO: echo (string)$document;
+
+## Routing requests
+
+// TODO: file_get_contents("page/$uri");
+
+## Separating logic
+
+// TODO: executing page logic PHP in context of page view. Note WebEngine here.
+
 [composer]: https://getcomposer.org/
 [releases]: https://github.com/PhpGt/Dom/releases
 [psr4]: http://www.php-fig.org/psr/psr-4/
