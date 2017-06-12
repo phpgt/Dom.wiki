@@ -27,9 +27,9 @@ All releases are available on Github in [zip and tar format for downloading][rel
 
 # Loading and rendering a page
 
-A webpage's lifespan begins with an HTTP request from a browser and ends with a corresponding HTTP response back to the browser. For example, a request might be to get `/quote-of-the-day` and a corresponding response might be `<!doctype html><h1>Quote of the day</h1><p id="output">Don't waste your time, or time will waste you.</p>`. What occurs between the request and response can be as simple as transferring a static file directly to the browser, or any number of complex operations in producing dynamic content on-the-fly.
+A webpage's lifespan begins with an HTTP request from a browser to a server. After the server processes the page in some way, a corresponding HTTP response is sent back to the browser. For example, a request might be to get `/quote-of-the-day` and a corresponding response might be `<!doctype html><h1>Quote of the day</h1><p id="output">Don't waste your time, or time will waste you.</p>`. Building the response using code is where DOM comes in to make things easier.
 
-The DOM is an indispensable tool when working with webpages, but requires hooking up to the request-reponse lifecycle with some code in order to make it useful.
+The DOM is an indispensable tool when working with webpages, but to get the most out of it will require some code to route the incoming request to your code in a structured way. See the following sections for trivial examples of how to do this.
 
 ## Loading HTML into a new DOM
 
