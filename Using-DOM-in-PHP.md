@@ -23,11 +23,7 @@ echo $document->saveHTML();
 
 # Without Composer
 
-All releases are available in [zip and tar format for downloading][releases]. Of course you can clone the git repository too. Once you have this library's PHP scripts in your project you can use a simple autoloader function to load the classes as they are referenced in your code. This library follows the [PSR-4 standard for autoloading][psr4], so a simple function can be used as follows:
-
-```php
-// TODO: Document simple PSR-4 autoloader.
-```
+All releases are available on Github in [zip and tar format for downloading][releases]. Of course you can clone the git repository too. This library follows the [PSR-4 standard for autoloading][psr4], so once you have this library's PHP scripts in your project you can use a [simple autoloader function][autoload] to load the classes as they are referenced in your code. 
 
 # Loading and rendering a page
 
@@ -54,3 +50,4 @@ The DOM is an indispensable tool when working with webpages, but requires hookin
 [composer]: https://getcomposer.org/
 [releases]: https://github.com/PhpGt/Dom/releases
 [psr4]: http://www.php-fig.org/psr/psr-4/
+[autoload]: http://www.php-fig.org/psr/psr-4/examples/
