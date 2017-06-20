@@ -1,6 +1,6 @@
 DOM (Document Object Model) is a W3C standard defining an object oriented representation of the HTML within a webpage. It allows you to manipulate and traverse the page in your code through a hierarchical tree of elements. Elements of the document all have standardised methods and properties allowing you to find and interact with their parents, children and siblings.
 
-There are multiple uses of DOM in web programming: Quickly make a static HTML document dynamic by using PHP to update the content of elements, reuse parts of pages to enhance or replace template engines, and use the existing capabilities of HTTP to create dead simple database-driven forms.
+There are multiple uses of DOM in web programming: Quickly turn a static HTML document dynamic by using PHP to update the content of elements, reuse parts of pages to enhance or replace template engines, and use the existing capabilities of HTTP to create dead simple database-driven forms.
 
 # Really simple example
 
