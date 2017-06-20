@@ -181,7 +181,9 @@ There you have it! We've just created a mini framework using DOM that allows us 
 
 From here, we can begin to introduce more advanced techniques -- templating to allow reuse of elements such as headers and footers, automatically filling forms from the database, and more -- but we'll leave that up to you. Be sure to check out the [PHP.Gt Web Engine][webengine] which is our framework that is built on these concepts.
 
-Up next: 
+*****
+
+Up next: [[Classes that make up DOM]]
 
 [composer]: https://getcomposer.org/
 [releases]: https://github.com/PhpGt/Dom/releases
