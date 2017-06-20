@@ -14,7 +14,7 @@ Here is a list of all classes that make up DOM in alphabetical order with some b
 + [`Node`](#Node) A Node is an interface from which a number of DOM types inherit.
 + [`NonDocumentTypeChildNode`](#NonDocumentTypeChildNode) (Trait) Contains methods that are particular to Node objects that can have a parent but not suitable for DocumentType.
 + [`ParentNode`](#ParentNode) (Trait) Contains methods that are particular to Node objects that can have children.
-+ [`Text](#Text) Represents the textual content of Element or Attr.
++ [`Text`](#Text) Represents the textual content of Element or Attr.
 + [`TokenList`](#TokenList) Represents a set of space-separated tokens.
 + [`XMLDocument`](#XMLDocument) Provides access to special properties and methods not present by default on a regular document.
 
