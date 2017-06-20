@@ -15,7 +15,6 @@ Sections of the guide:
     + [[Classes that make up DOM]]
     + [[Simple example applications]]
 + Working with DOM
-    + [[Loading and rendering a page]]
     + [[Traversing the tree]]
     + [[DOM template elements]]
     + [[Using forms]]
