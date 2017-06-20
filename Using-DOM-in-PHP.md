@@ -63,7 +63,7 @@ $li->textContent = "Boolean Logic for Babies, Eric Redmond";
 $ul->appendChild($li);
 ```
 
-In the above example we can see a contrived example of how to take a static string of HTML and begin adding dynamic content to it. We are loading the HTML from a file called `page.html` as to not mix the page view with the page logic, but we will cover [separating logic][#separating-logic] later in this section.
+In the above example we can see a contrived example of how to take a static string of HTML and begin adding dynamic content to it. We are loading the HTML from a file called `page.html` as to not mix the page view with the page logic, but we will cover [separating logic](#separating-logic) later in this section.
 
 ## Rendering DOM contents to the browser
 
