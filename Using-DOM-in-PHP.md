@@ -31,6 +31,8 @@ A webpage's lifespan begins with an HTTP request from a browser to a server. Aft
 
 The DOM is an indispensable tool when working with webpages, but to get the most out of it will require some code to route the incoming request to your code in a structured way. See the following sections for trivial examples of how to do this.
 
+> The [PHP.Gt WebEngine][webengine] is a rapid development engine for PHP 7 applications that handles all of the routing, loading, rendering, etc. and utilises DOM throughout.
+
 ## Loading HTML into a new DOM
 
 // TODO: file_get_contents
@@ -51,3 +53,4 @@ The DOM is an indispensable tool when working with webpages, but to get the most
 [releases]: https://github.com/PhpGt/Dom/releases
 [psr4]: http://www.php-fig.org/psr/psr-4/
 [autoload]: http://www.php-fig.org/psr/psr-4/examples/
+[webengine]: https://php.gt
