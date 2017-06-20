@@ -87,6 +87,9 @@ Once all incoming requests are being handled by our router script, it's the rout
 
 ```php
 <?php
+require "vendor/autoload.php";
+use Gt\Dom\HTMLDocument;
+
 // 1. Obtain a URI without any query string.
 $uri = strtok($_SERVER["REQUEST_URI"], "?");
 
