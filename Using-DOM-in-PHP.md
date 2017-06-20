@@ -18,7 +18,7 @@ $h2 = $document->createElement("h2");
 $h2->textContent = "Goodbye, World!";
 $document->body->appendChild($h2);
 
-echo $document->saveHTML();
+echo $document;
 ```
 
 # Without Composer
