@@ -20,9 +20,24 @@ Here is a list of all classes that make up DOM in alphabetical order with some b
 
 # Attr
 
-// TODO.
+[Jump to the Attr source code](https://github.com/PhpGt/Dom/blob/master/src/Attr.php)
+
+[Read Attr specification](https://dom.spec.whatwg.org/#interface-attr)
+
+This type represents a DOM element's attribute as an object. In most DOM methods, you will probably directly get or set an element's attribute as a string (e.g., [`Element.getAttribute()`](#Element.getAttribute).
+
+## Properties
+
++ `name` (string) (Readonly) The attributes name.
++ `prefix` (?string) (Readonly) The namespace prefix of the attribute, or null if no prefix is specified.
++ `ownerElement` (Element) (Readonly) The element that the Attr is attached to.
++ `value` (string) The attribute's value.
 
 # CharacterData
+
+[Jump to the CharacterData source code](https://github.com/PhpGt/Dom/blob/master/src/CharacterData.php)
+
+[Read CharacterData specification](https://dom.spec.whatwg.org/#interface-characterdata)
 
 // TODO.
 
