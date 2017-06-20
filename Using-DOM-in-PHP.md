@@ -29,7 +29,7 @@ All releases are available on Github in [zip and tar format for downloading][rel
 
 A webpage's lifespan begins with an HTTP request from a browser to a server. After the server processes the page in some way, a corresponding HTTP response is sent back to the browser. For example, a request might be to get `/quote-of-the-day` and a corresponding response might be `<!doctype html><h1>Quote of the day</h1><p id="output">Don't waste your time, or time will waste you.</p>`. Building the response using code is where DOM comes in to make things easier.
 
-The DOM is an indispensable tool when working with webpages, but to get the most out of it will require some code to route the incoming request to your code in a structured way. See the following sections for trivial examples of how to do this.
+The DOM is an indispensable tool when working with webpages, but to get the most out of it will require some code to route the incoming request to your code in a structured way. **This library can be used in any PHP 7 application, but see the following sections for trivial examples of how to use DOM as the backbone of your next project**.
 
 > More from PHP.Gt: The [PHP.Gt WebEngine][webengine] is a rapid development engine for PHP 7 applications that ties up all of the concepts described within these sections, including utilising DOM throughout and handling all of the routing, loading, rendering, etc.
 
