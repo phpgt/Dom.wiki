@@ -91,14 +91,15 @@ Once all incoming requests are being handled by our router script, it's the rout
 $uri = strtok($_SERVER["REQUEST_URI"], "?");
 
 // 2. Find a matching page, or throw a 404 error.
-$viewPath = "page/$uri.html";
+$viewPath = "page$uri.html";
 if(!is_file($viewPath)) {
 	http_response_code(404);
 	die("File not found.");
 }
 
 // 3. Load HTML from the source file.
-$document = new HTMLDocument($viewPath);
+$html = file_get_contents($viewPath);
+$document = new HTMLDocument($html);
 
 // 4. Perform logic on our document.
 // TODO.
