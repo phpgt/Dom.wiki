@@ -166,16 +166,22 @@ if(is_file($logicPath)) {
 ```php
 <?php
 $percentage = $_GET["percentage"] ?? null;
-$number = $_GET["percentage"] ?? null;
+$number = $_GET["number"] ?? null;
 
 if($percentage && $number) {
-	$result = ($percentage * $number) / 100;
-	$document->getElementById("result")->textContent = $result;
+	$result = ((float)$percentage * (float)$number) / 100;
+	$document->getElementById("result")->textContent = number_format($result);
 }
 else {
 	$document->getElementById("output")->remove();
 }
 ```
+
+There you have it! We've just created a mini framework using DOM that allows us to store HTML Page View files alongside PHP Page Logic scripts to build a dynamic website.
+
+From here, we can begin to introduce more advanced techniques -- templating to allow reuse of elements such as headers and footers, automatically filling forms from the database, and more -- but we'll leave that up to you. Be sure to check out the [PHP.Gt Web Engine][webengine] which is our framework that is built on these concepts.
+
+Up next: 
 
 [composer]: https://getcomposer.org/
 [releases]: https://github.com/PhpGt/Dom/releases
