@@ -31,11 +31,39 @@ A webpage's lifespan begins with an HTTP request from a browser to a server. Aft
 
 The DOM is an indispensable tool when working with webpages, but to get the most out of it will require some code to route the incoming request to your code in a structured way. See the following sections for trivial examples of how to do this.
 
-> The [PHP.Gt WebEngine][webengine] is a rapid development engine for PHP 7 applications that utilised DOM throughout and handles all of the routing, loading, rendering, etc. for you.
+> More from PHP.Gt: The [PHP.Gt WebEngine][webengine] is a rapid development engine for PHP 7 applications that utilises DOM throughout and handles all of the routing, loading, rendering, etc. for you.
 
 ## Loading HTML into a new DOM
 
-// TODO: file_get_contents
+To create a DOM representation of an HTML page, all that is required is to construct a `new HTMLDocument` and pass the HTML as a string to the constructor's first parameter.
+
+`page.html`:
+
+```html
+<!doctype html>
+<h1>List of useful programming books</h1>
+<ul>
+	<li>Code Complete 2, Steve McConnell</li>
+	<li>Clean Code, Robert Martin</li>
+	<li>Git for teams, Emma Jane Hogbin Westby</li>
+	<li>Regular Expressions Cookbook, Jan Goyvaerts, Steven Levithan</li>
+</ul>
+```
+
+`index.php`:
+
+```php
+$html = file_get_contents("page.html");
+$document = new HTMLDocument($html);
+
+// Create a new entry and add it to the end of the list:
+$ul = $document->querySelector("ul");
+$li = $document->createElement("li");
+$li->textContent = "Boolean Logic for Babies, Eric Redmond";
+$ul->appendChild($li);
+```
+
+In the above example we can see a contrived example of how to take a static string of HTML and begin adding dynamic content to it. We are loading the HTML from a file called `page.html` as to not mix the page view with the page logic, but we will cover [separating logic][#separating-logic] later in this section.
 
 ## Rendering DOM contents to the browser
 
