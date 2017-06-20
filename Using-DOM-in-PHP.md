@@ -179,7 +179,7 @@ else {
 
 There you have it! We've just created a mini framework using DOM that allows us to store HTML Page View files alongside PHP Page Logic scripts to build a dynamic website.
 
-From here, we can begin to introduce more advanced techniques -- templating to allow reuse of elements such as headers and footers, automatically filling forms from the database, and more -- but we'll leave that up to you. Be sure to check out the [PHP.Gt Web Engine][webengine] which is our framework that is built on these concepts.
+From here, we can begin to introduce more advanced techniques -- templating to allow reuse of elements such as headers and footers, automatically filling forms from the database, and more -- but we'll leave that up to you. Be sure to check out the [PHP.Gt Web Engine][webengine] which is our framework that is built from the ground up on these concepts.
 
 *****
 
