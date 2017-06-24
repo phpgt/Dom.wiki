@@ -33,6 +33,31 @@ This type represents a DOM element's attribute as an object. In most DOM methods
 + `ownerElement` (Element) (Readonly) The element that the Attr is attached to.
 + `value` (string) The attribute's value.
 
+## Example `Attr` usage
+
+### Moving an attribute between elements
+
+```php
+$html = <<<HTML
+<!doctype html>
+<ul id="shop-items">
+	<li id="arduino">Arduino</li>
+	<li id="raspberry-pi" class="special-offer special-offer-two-for-one">Raspberry Pi</li>
+	<li id="class">PIC</li>
+</ul>
+HTML;
+
+// Create document and references to elements.
+$document = new HTMLDocument($html);
+$arduinoElement = $document->getElementById("arduino");
+$raspberryPiElement = $document->getElementById("raspberry-pi");
+
+// Reference the attribute, remove it from its current parent, reattach it to new parent.
+$attribute = $raspberryPiElement->getAttributeNode("class");
+$raspberryPiElement->removeAttributeNode($attribute);
+$arduinoElement->setAttributeNode($attribute);
+```
+
 # CharacterData
 
 [Jump to the CharacterData source code](https://github.com/PhpGt/Dom/blob/master/src/CharacterData.php)
