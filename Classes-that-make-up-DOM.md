@@ -37,18 +37,16 @@ This type represents a DOM element's attribute as an object. In most DOM methods
 
 ### Moving an attribute between elements
 
-```php
-$html = <<<HTML
+```html
 <!doctype html>
 <ul id="shop-items">
 	<li id="arduino">Arduino</li>
 	<li id="raspberry-pi" class="special-offer special-offer-two-for-one">Raspberry Pi</li>
 	<li id="class">PIC</li>
 </ul>
-HTML;
+```
 
-// Create document and references to elements.
-$document = new HTMLDocument($html);
+```php
 $arduinoElement = $document->getElementById("arduino");
 $raspberryPiElement = $document->getElementById("raspberry-pi");
 
@@ -64,11 +62,47 @@ $arduinoElement->setAttributeNode($attribute);
 
 [Read CharacterData specification](https://dom.spec.whatwg.org/#interface-characterdata)
 
-// TODO.
+The CharacterData type represents a Node that contains a string of characters. This is an abstract type, implemented by [[Text]] and [[Comment]] (see below).
 
 # ChildNode
 
-// TODO.
+The ChildNode trait contains methods that are particular to Node objects that have a parent. The trait is used by the following classes:
+
++ [[Element]]
++ [[DocumentType]]
++ [[CharacterData]]
+
+## Methods
+
++ `remove() : void` Removes this ChildNode from the children list of its parent
++ `before(DOMNode $node) : void` Inserts another Node into the children list of this ChildNode's parent, just before this ChildNode
++ `after(DOMNode $node) : void` Inserts another Node into the children list of this ChildNode's parent, just after this ChildNode
++ `replaceWith(DOMNode $replacement) : void` Replace this ChildNode in the children list of its parent with the supplied replacement node
+
+## Example `ChildNode` usage
+
+### Click one of three buttons to move it to the top of the list
+
+```html
+<!doctype html>
+<form method="post">
+	<button id="buttonA" name="order" value="A">A</button>
+	<button id="buttonB" name="order" value="B">B</button>
+	<button id="buttonC" name="order" value="C">C</button>
+</form>
+
+```php
+// If a button has been clicked, its value will be in the POST `order` key
+if(isset($_POST["order"])) {
+	// Reference the form and its first button:
+	$form = $document->forms[0];
+	$firstButton = $form->firstEElementChild;
+
+	// Reference the clicked button, then replace the first button with it.
+	$clickedButton = $form->querySelector("[value='" . $_POST["order"] . "']");
+	$firstButton->replaceWith($clickedButton);
+}
+```
 
 # Comment
 
