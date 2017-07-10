@@ -101,7 +101,11 @@ if(isset($_POST["order"])) {
 
 	// Reference the clicked button, then replace the first button with it.
 	$clickedButton = $form->querySelector("[value='" . $_POST["order"] . "']");
-	$firstButton->replaceWith($clickedButton);
+
+	if($firstButton !== $clickedButton) {
+		$firstButton->before($clickedButton);
+	}
+
 }
 ```
 
