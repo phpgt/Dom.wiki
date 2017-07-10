@@ -62,15 +62,15 @@ $arduinoElement->setAttributeNode($attribute);
 
 [Read CharacterData specification](https://dom.spec.whatwg.org/#interface-characterdata)
 
-The CharacterData type represents a Node that contains a string of characters. This is an abstract type, implemented by [[Text]] and [[Comment]] (see below).
+The CharacterData type represents a Node that contains a string of characters. This is an abstract type, implemented by [Text](#text) and [Comment](#comment) (see below).
 
 # ChildNode
 
 The ChildNode trait contains methods that are particular to Node objects that have a parent. The trait is used by the following classes:
 
-+ [[Element]]
-+ [[DocumentType]]
-+ [[CharacterData]]
++ [Element](#element)
++ [DocumentType](#documenttype)
++ [CharacterData](#characterdata)
 
 ## Methods
 
