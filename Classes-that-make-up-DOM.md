@@ -160,7 +160,9 @@ Output HTML (with descriptive comment on ending tag):
 
 # Document
 
-// TODO.
+The Document base class is inherited by [HTMLDocument](#htmldocument) and [XMLDocument](#xmldocument), and describes the common properties and methods for any kind of document. It represents the whole web page that will be sent to the browser and serves as an entry point into the web page's content, which is the DOM tree.
+
+The Document interface uses the [ParentNode](#parentnode) trait, as it contains the `head` and `body` elements.
 
 # DocumentFragment
 
