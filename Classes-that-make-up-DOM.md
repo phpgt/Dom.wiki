@@ -111,7 +111,52 @@ if(isset($_POST["order"])) {
 
 # Comment
 
-// TODO.
+The Comment interface represents textual notations within markup; although it is generally not visually shown, such comments are available to be read in the source view. Comments are represented in HTML and XML as content between '<!--' and '-->'. In XML, the character sequence '--' cannot be used within a comment.
+
+## Methods
+
+_This interface has no specific method, but inherits those of its parent, [CharacterData](#characterdata)._
+
+## Example `Comment` usage
+
+### Output a comment to the page to help developers track closing tags
+
+```html
+<!doctype html>
+<h1>Below is a potentially very long element</h1>
+
+<div class="c-long-container long">
+	<header>
+		...
+	</header>
+	<ul>
+		...
+	</ul>
+	<footer>
+		...
+	</footer>
+</div>
+```
+
+```php
+// Loop over all "long" elements.
+foreach($document->querySelectorAll(".long") as $longElement) {
+// Set the value using createComment and appendData for explanatory purposes.
+	$comment = $document->createComment("End: ");
+	$comment->appendData($longElement->className);
+
+// Insert the comment after the long element's closing tag.
+	$longElement->after($comment);
+}
+```
+
+Output HTML (with descriptive comment on ending tag):
+
+```html
+		...
+	</footer>
+</div><!-- End: c-long-container long -->
+```
 
 # Document
 
