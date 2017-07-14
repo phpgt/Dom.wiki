@@ -66,6 +66,10 @@ The CharacterData type represents a Node that contains a string of characters. T
 
 # ChildNode
 
+[Jump to the ChildNode source code](https://github.com/PhpGt/Dom/blob/master/src/ChildNode.php)
+
+[Read ChildNode specification](https://dom.spec.whatwg.org/#interface-childnode)
+
 The ChildNode trait contains methods that are particular to Node objects that have a parent. The trait is used by the following classes:
 
 + [Element](#element)
@@ -110,6 +114,10 @@ if(isset($_POST["order"])) {
 ```
 
 # Comment
+
+[Jump to the Comment source code](https://github.com/PhpGt/Dom/blob/master/src/Comment.php)
+
+[Read Comment specification](https://dom.spec.whatwg.org/#interface-comment)
 
 The Comment interface represents textual notations within markup; although it is generally not visually shown, such comments are available to be read in the source view. Comments are represented in HTML and XML as content between '<!--' and '-->'. In XML, the character sequence '--' cannot be used within a comment.
 
@@ -160,13 +168,68 @@ Output HTML (with descriptive comment on ending tag):
 
 # Document
 
+[Jump to the Document source code](https://github.com/PhpGt/Dom/blob/master/src/Document.php)
+
+[Read Document specification](https://dom.spec.whatwg.org/#interface-document)
+
 The Document base class is inherited by [HTMLDocument](#htmldocument) and [XMLDocument](#xmldocument), and describes the common properties and methods for any kind of document. It represents the whole web page that will be sent to the browser and serves as an entry point into the web page's content, which is the DOM tree.
 
 The Document interface uses the [ParentNode](#parentnode) trait, as it contains the `head` and `body` elements.
 
 # DocumentFragment
 
-// TODO.
+[Jump to the DocumentFragment source code](https://github.com/PhpGt/Dom/blob/master/src/DocumentFragment.php)
+
+[Read DocumentFragment specification](https://dom.spec.whatwg.org/#interface-documentfragment)
+
+A DocumentFragment is a Node of the document that exists on its own, without any parent node. It can be used to build up an isolated tree of nodes to append to an existing Node of the document. When a DocumentFragment is appended to the an existing Node, all of the fragment's children are moved into the children list of that Node, leaving an empty DocumentFragment with no children.
+
+Because a DocumentFragment is not connected to the tree, all manipulation that occurs within nodes of a DocumentFragment have no performance overhead on the rest of the document. When working with large documents or performing "heavy lifting" operations on multiple nodes, performance gains can be achieved by doing the manipulation within a DocumentFragment.
+
+## Example `DocumentFragment` usage
+
+### Custom elements used to avoid repeating/nested HTML
+
+#### shop.html
+
+```html
+<ul class="shop-item-list">
+	<li>
+		<shop-item id="123" name="Raspberry Pi" price="34.44"></shop-item>
+	</li>
+	<li>
+		<shop-item id="456" name="Arduino" price="16.99"></shop-item>
+	</li>
+</ul>
+```
+
+#### template-shop-item.html
+
+```html
+<a href="/shop/item/">
+	<h1>ITEM NAME</h1>
+	<h2>£0.00</h2>
+</a>
+```
+
+```php
+$shopItemFragmentHtml = file_get_contents("template-shop-item.html");
+$fragment = $document->createDocumentFragment();
+$fragment->appendXML($shopItemFragmentHtml);
+$shopItemList = $document->getElementsByTagName("shop-item");
+
+foreach($shopItemList as $shopItemElement) {
+// Create a clone of the fragment as a template element.
+	$template = $fragment->cloneNode(true);
+// Set the elements of the fragment to their correct values.
+	$template->querySelector("h1")->textContent = $shopItemElement->getAttribute("name");
+	$template->querySelector("h2")->textContent = $shopItemElement->getAttribute("price");
+// Replace the custom element with the contents of the fragment.
+	$shopItemElement->replaceWith($template);
+}
+```
+
+#### template
 
 # DocumentType
 
