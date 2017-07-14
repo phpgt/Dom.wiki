@@ -222,8 +222,13 @@ foreach($shopItemList as $shopItemElement) {
 // Create a clone of the fragment as a template element.
 	$template = $fragment->cloneNode(true);
 // Set the elements of the fragment to their correct values.
-	$template->querySelector("h1")->textContent = $shopItemElement->getAttribute("name");
-	$template->querySelector("h2")->textContent = $shopItemElement->getAttribute("price");
+	$link = $template->querySelector("a");
+	$h1 = $template->querySelector("h1");
+	$h2 = $template->querySelector("h2");
+
+	$link->href .= $shopItemElement->id;
+	$h1->textContent = $shopItemElement->getAttribute("name");
+	$h2->textContent = $shopItemElement->getAttribute("price");
 // Replace the custom element with the contents of the fragment.
 	$shopItemElement->replaceWith($template);
 }
