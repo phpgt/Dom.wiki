@@ -12,6 +12,7 @@ Here is a list of all classes that make up DOM in alphabetical order with some b
 + [`HTMLDocument`](#htmldocument) Provides access to special properties and methods not present by default on a regular (XML) document.
 + [`LiveProperty`](#liveproperty) (Trait) Internal trait used to allow getting and setting of properties representing live data structures.
 + [`Node`](#node) A Node is an interface from which a number of DOM types inherit.
++ [`NodeList`](#nodelist) Collections of Nodes referenced as properties or returned from methods of other Nodes.
 + [`NonDocumentTypeChildNode`](#nondocumenttypechildnode) (Trait) Contains methods that are particular to Node objects that can have a parent but not suitable for DocumentType.
 + [`ParentNode`](#parentnode) (Trait) Contains methods that are particular to Node objects that can have children.
 + [`Text`](#text) Represents the textual content of Element or Attr.
@@ -257,6 +258,10 @@ foreach($shopItemList as $shopItemElement) {
 // TODO.
 
 # Node
+
+// TODO.
+
+# NodeList 
 
 // TODO.
 
