@@ -31,8 +31,6 @@ Help & Support
 
 Use [Stack Overflow](http://stackoverflow.com/questions/tagged/php.gt+dom) to get help with technical issues. Tag your question with `php.gt` and `dom`, and a developer will be alerted to provide you an answer as quick as possible.
 
-Join the [PHP.Gt developer's community on Google+](https://plus.google.com/communities/100081733478029883187) to keep up to date with news and share your creations.
-
 Report bugs on the [Github issue tracker](https://github.com/BrightFlair/PHP.Gt/issues).
 
 Contributing
