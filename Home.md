@@ -1,36 +1,56 @@
-The Document Object Model (DOM) is an object oriented interface for interacting with HTML webpages and other XML documents. It's been made extremely popular by its use in JavaScript within the browser.
+The Document Object Model (DOM) is an object-oriented interface for interacting with HTML webpages and other XML documents. It's been made extremely popular by its use in JavaScript within the browser.
 
 The DOM represents a document with a logical tree. Each branch of the tree ends in a node, and each node contains objects. DOM methods allow programmatic access to the tree. With them, you can change the document's structure, style, or content.
 
 This project provides access to a DOM within your PHP scripts on the server, for use with HTML or XML Documents, allowing developers to take advantage of the well known web standards and widely understood DOM technologies to produce dynamic pages alongside, or instead of, a template engine.
 
-Using this guide
-================
+This documentation does **not** try to re-document the whole browser DOM API. MDN already does that very well. Here we will focus on the parts that matter when using DOM on the server:
 
-Navigate to a particular section of this guide using the menu, or read through each section by clicking through the links at the bottom of each page.
+- how to construct documents and parse markup
+- how the live collections behave
+- where the implementation intentionally differs from the browser
+- how to fit the library into WebEngine applications
+- when DomTemplate is a better choice than manual DOM manipulation
 
-Sections of the guide:
+> [!IMPORTANT]
+> If you are building with WebEngine, you usually do not construct `HTMLDocument` yourself. WebEngine provides a pre-constructed HTML document for the page request.
+> Within WebEngine applications, DomTemplate is also shipped by default, so it is worth understanding what that library already does before reaching for manual DOM manipulation.
+> In many cases, binding data with DomTemplate is the cleaner option because it keeps PHP logic and HTML structure more loosely coupled.
 
-+ Introduction
-    + [[What is DOM?]]
-    + [[Using DOM in PHP]]
-    + [[Classes that make up DOM]]
-+ Behind the scenes
-    + [[Live properties]]
-    + [[Using traits]]
+## What this library gives us
 
-Help & Support
-==============
+- `HTMLDocument` and `XMLDocument` wrappers around PHP's native DOM classes.
+- Modern selector-based traversal with `querySelector()` and `querySelectorAll()`.
+- Browser-style helpers such as `classList`, `dataset`, `closest()`, `before()`, `after()`, `replaceWith()`, `innerHTML`, and `outerHTML`.
+- Live `HTMLCollection` and live/static `NodeList` behaviour where the standard expects it.
+- A large amount of element-specific IDL behaviour for forms, tables, media elements, and other HTML interfaces.
+- Explicit exceptions when functionality only makes sense in the browser.
 
-Use [Stack Overflow](http://stackoverflow.com/questions/tagged/php.gt+dom) to get help with technical issues. Tag your question with `php.gt` and `dom`, and a developer will be alerted to provide you an answer as quick as possible.
+## A very small example
 
-Report bugs on the [Github issue tracker](https://github.com/BrightFlair/PHP.Gt/issues).
+```php
+use GT\Dom\HTMLDocument;
 
-Contributing
-============
+$html = <<<HTML
+<!doctype html>
+<h1>Hello, <span class="name">you</span>!</h1>
+HTML;
 
-If you are interested in contributing to this project, a concise overview of how to contribute to the project is available on the [[Contribution guide]] page.
+$document = new HTMLDocument($html);
+$document->querySelector(".name")->innerText = "Cody";
 
-* **[[An introduction to the Document Object Model]]** - general overview of DOM and outline of where this project fits.
-* [[Using traits]] - how traits are utilised within the hierarchy.
-* [[Live properties]] - to provide classes with live properties, DOM classes should use `prop_*` methods instead of using `__get` and `__set`.
+echo $document;
+```
+
+Output:
+
+```html
+<!doctype html>
+<html><head></head><body><h1>Hello, <span class="name">Cody</span>!</h1></body></html>
+```
+
+The code feels very similar to browser DOM code, but it runs entirely on the server.
+
+---
+
+To see where this library fits in, continue to [[Overview]].

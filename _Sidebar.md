@@ -1,9 +1,8 @@
-# Introduction
-
-+ [[What is DOM?]]
-+ [[Using DOM in PHP]]
-+ [[Classes that make up DOM]]
-
-# Behind the scenes
-+ [[Live properties]]
-+ [[Using traits]]
++ [[Home]]
++ [[Overview]]
++ [[Getting started]]
++ [[HTML documents, XML documents, and parsing]]
++ [[Selectors, traversal, and live collections]]
++ [[Working with HTML-specific helpers]]
++ [[WebEngine and DomTemplate]]
++ [[Specification notes and quirks]]
