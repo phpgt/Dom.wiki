@@ -90,4 +90,4 @@ it is worth pausing and asking whether the real problem is template binding rath
 
 ---
 
-Now that we have a document on hand, move on to [[HTML documents, XML documents, and parsing]].
+Now that we have a document on hand, move on to [[Parsing documents]].
